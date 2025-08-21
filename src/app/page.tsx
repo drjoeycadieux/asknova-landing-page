@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import { Search, Sparkles, Clock } from 'lucide-react';
 import { useState, useEffect } from 'react';
 
+// Set launch date outside component to avoid useEffect dependency issues
+const LAUNCH_DATE = new Date('2025-09-21T11:00:00-04:00'); // September 21, 2025 at 11:00 AM EST
+
 export default function Home() {
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -12,13 +15,10 @@ export default function Home() {
     seconds: 0
   });
 
-  // Set launch date (you can modify this date)
-  const launchDate = new Date('2025-09-21T11:00:00-04:00'); // September 21, 2025 at 11:00 AM EST
-
   useEffect(() => {
     const timer = setInterval(() => {
       const now = new Date().getTime();
-      const distance = launchDate.getTime() - now;
+      const distance = LAUNCH_DATE.getTime() - now;
 
       const days = Math.floor(distance / (1000 * 60 * 60 * 24));
       const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
@@ -34,7 +34,7 @@ export default function Home() {
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [launchDate]);
+  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50 dark:from-gray-900 dark:via-gray-800 dark:to-purple-900">
@@ -96,7 +96,7 @@ export default function Home() {
                 <Search className="w-6 h-6 text-blue-600 dark:text-blue-400" />
               </div>
               <h3 className="font-semibold mb-2">Smart Search</h3>
-              <p className="text-sm">Find exactly what you're looking for with our advanced search algorithms.</p>
+              <p className="text-sm">Find exactly what you&apos;re looking for with our advanced search algorithms.</p>
             </div>
             <div className="bg-white/50 dark:bg-gray-800/50 p-6 rounded-lg backdrop-blur-sm">
               <div className="w-12 h-12 bg-purple-100 dark:bg-purple-900 rounded-lg flex items-center justify-center mb-4 mx-auto">
